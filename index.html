@@ -1,0 +1,1069 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auto-Keyclicker 0.01 — Keyboard automation</title>
+    <meta name="theme-color" content="#0A0A0B">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Download Auto-Keyclicker 0.01 for Windows, with macOS, Linux and ChromeOS on the way. Live downloads, ratings and reviews.">
+   
+    <!-- Fonts & Tailwind CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+   
+    <style>
+      body {
+          font-family: 'Inter', sans-serif;
+          background-color: #0A0A0B;
+          color: #ffffff;
+      }
+      .font-heading {
+          font-family: 'Space Grotesk', sans-serif;
+      }
+      .font-mono {
+          font-family: 'JetBrains Mono', monospace;
+      }
+      .shell {
+          width: 100%;
+          max-width: 1200px;
+          margin-left: auto;
+          margin-right: auto;
+          padding-left: 1.5rem;
+          padding-right: 1.5rem;
+      }
+      .eyebrow {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.18em;
+          color: #9B88FF;
+      }
+      .live-dot {
+          height: 6px;
+          width: 6px;
+          background-color: #22FF77;
+          border-radius: 50%;
+          display: inline-block;
+          box-shadow: 0 0 8px #22FF77;
+      }
+      .grid-bg {
+          background-size: 40px 40px;
+          background-image:
+              linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+          mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+          -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      }
+      /* Hover Popover Styles for Top Telemetry Average Rating Box */
+      .telemetry-rating-card:hover .rating-popover {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+      }
+      .rating-popover {
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(8px);
+          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    </style>
+
+    <!-- Terms Page Embedded Styles -->
+    <style>
+      #terms-page-view {
+        --bg-color: #0A0A0B;
+        --card-bg: #121217;
+        --text-color: #ffffff;
+        --muted-color: #94a3b8;
+        --border-color: rgba(255, 255, 255, 0.15);
+        --red-text: #ff4d4d;
+        --red-box-bg: #dc2626;
+        --red-box-text: #ffffff;
+        --yellow-box-bg: #facc15;
+        --yellow-box-text: #000000;
+        --btn-bg: rgba(255, 255, 255, 0.05);
+        --btn-text: #ffffff;
+        --hover-bg: rgba(255, 255, 255, 0.1);
+        --accent-color: #7C5CFF;
+      }
+
+      #terms-page-view[data-theme="light"] {
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-color: #111111;
+        --muted-color: #555555;
+        --border-color: #e2e8f0;
+        --red-text: #c9211e;
+        --red-box-bg: #ff0000;
+        --red-box-text: #000000;
+        --yellow-box-bg: #ffff00;
+        --yellow-box-text: #000000;
+        --btn-bg: #f1f5f9;
+        --btn-text: #0f172a;
+        --hover-bg: #e2e8f0;
+        --accent-color: #2563eb;
+      }
+
+      #terms-page-view .terms-card {
+        background-color: var(--card-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      #terms-page-view .t-btn {
+        background-color: var(--btn-bg);
+        color: var(--btn-text);
+        border: 1px solid var(--border-color);
+      }
+      #terms-page-view .t-btn:hover {
+        background-color: var(--hover-bg);
+      }
+      #terms-page-view .t-btn.speaking {
+        background-color: var(--accent-color);
+        color: #ffffff;
+        border-color: var(--accent-color);
+      }
+      #terms-page-view .t-input {
+        background-color: var(--btn-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+      }
+      #terms-page-view .t-menu {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+      }
+      #terms-page-view .t-lang-item:hover,
+      #terms-page-view .t-lang-item.active {
+        background-color: var(--hover-bg);
+        color: var(--accent-color);
+      }
+
+      /* Formatting for Full EULA Sections */
+      #readableContent h1, #readableContent h2 {
+          text-align: left;
+      }
+      #readableContent h1 { font-size: 1.75rem; font-weight: bold; margin-bottom: 0.5rem; }
+      #readableContent h2 { font-size: 1.15rem; font-weight: bold; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--accent-color); }
+      #readableContent p { margin-bottom: 1rem; }
+      #readableContent ul { margin-bottom: 1rem; padding-left: 1.5rem; list-style-type: disc; }
+      #readableContent li { margin-bottom: 0.5rem; }
+      #readableContent .subtitle { font-weight: bold; color: var(--muted-color); font-size: 0.85rem; margin-bottom: 1.5rem; }
+      #readableContent .red-text { color: var(--red-text); font-weight: bold; }
+      #readableContent .red-box { background-color: var(--red-box-bg); color: var(--red-box-text); font-weight: bold; padding: 2px 5px; border-radius: 3px; }
+      #readableContent .yellow-box { background-color: var(--yellow-box-bg); color: var(--yellow-box-text); font-weight: bold; padding: 2px 5px; border-radius: 3px; }
+      #readableContent .u-bold { font-weight: bold; text-decoration: underline; }
+    </style>
+</head>
+<body class="min-h-screen bg-[#0A0A0B] text-white selection:bg-[#7C5CFF]/30 selection:text-white">
+
+    <!-- Sticky Header -->
+    <header id="site-header" class="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0B]/80 backdrop-blur-md">
+        <div class="shell flex h-[72px] items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3">
+                <img src="https://base44.app/api/apps/6b04e6f4321e37ad6a9db9d6/files/mp/public/6b04e6f4321e37ad6a9db9d6/ecc7b55d2bb68b0a5ca6f2feb39f6eb6_auto-keyclicker-logo.png" alt="Auto-Keyclicker logo" class="h-9 w-9 rounded-[10px] object-contain shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_10px_28px_-10px_rgba(124,92,255,0.95)]">
+                <span class="font-heading text-[15px] font-semibold tracking-tight text-white">Auto-Keyclicker</span>
+            </a>
+            <nav class="hidden items-center gap-7 md:flex">
+                <a href="#platforms" class="text-sm text-white/55 transition-colors hover:text-white">Platforms</a>
+                <a href="#reviews" class="text-sm text-white/55 transition-colors hover:text-white">Reviews</a>
+                <a href="#support" class="text-sm text-white/55 transition-colors hover:text-white">Support</a>
+                <a href="#download" class="text-sm text-white/55 transition-colors hover:text-white">Download</a>
+            </nav>
+            <a href="#download" class="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                Get the app
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Main Application Content Wrapper -->
+        <div id="main-site-view">
+            <!-- Hero Section -->
+            <section id="top" class="relative overflow-hidden">
+                <div aria-hidden="true" class="grid-bg pointer-events-none absolute inset-0"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute -top-52 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[#7C5CFF]/20 blur-[150px]"></div>
+                <div class="shell relative grid items-center gap-14 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-24 lg:pt-20">
+                    <div>
+                        <div class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5">
+                            <span class="live-dot"></span>
+                            <span class="eyebrow !text-white/60">Version 0.01 · Windows available</span>
+                        </div>
+                        <h1 class="mt-6 font-heading text-[clamp(2.75rem,6.4vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
+                            Make your keyboard<br><span class="text-[#9B88FF]">work for you.</span>
+                        </h1>
+                        <p class="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-white/60">
+                            Choose a key and let Auto-Keyclicker press it for you — steady, endless and hands-free. Simple, lightweight, and ready to install.
+                        </p>
+                        <div class="mt-8 flex flex-wrap items-center gap-3">
+                            <a href="/downloads/Auto-Keyclicker-0.01-Setup.exe" download target="_blank" rel="noopener noreferrer" class="group inline-flex h-12 items-center justify-center gap-2.5 rounded-lg bg-[#7C5CFF] px-6 text-sm font-semibold text-white shadow-[0_14px_40px_-14px_rgba(124,92,255,0.9)] transition-all hover:bg-[#8A73FF]">
+                                Download for Windows
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 transition-transform group-hover:translate-y-0.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                            </a>
+                            <a href="#platforms" class="inline-flex h-12 items-center gap-2 rounded-lg border border-white/15 px-5 text-sm font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white">
+                                All platforms
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                            </a>
+                        </div>
+                        <p class="mt-4 font-mono text-[12px] tracking-wide text-white/40">Windows 10 / 11 · 64-bit · 10.3 MB installer</p>
+                    </div>
+                    <div class="relative">
+                        <div class="relative overflow-hidden rounded-[20px] border border-white/10 bg-[#121216]">
+                            <img loading="lazy" class="aspect-[4/3] w-full object-cover" alt="Macro photograph of a mechanical keyboard switch" src="https://media.base44.com/images/public/6b04e6f4321e37ad6a9db9d6/e39fc862d13571ac935528f964550466_generated_8a60e00d.png">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 flex items-center gap-3 rounded-xl border border-white/10 bg-[#0A0A0B]/70 px-3.5 py-2.5 backdrop-blur">
+                                <span class="live-dot"></span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">Press · release · repeat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Telemetry Strip with Hover Popover on Average Rating -->
+            <div class="shell">
+                <dl class="grid grid-cols-2 rounded-2xl border border-white/10 bg-white/[0.02] lg:grid-cols-4">
+                    <div class="relative px-5 py-6 sm:px-7">
+                        <dt class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40"><span class="live-dot"></span>Downloads worldwide</dt>
+                        <dd class="mt-2.5 font-mono text-[26px] font-medium leading-none tracking-tight text-white tabular-nums sm:text-[30px]">0</dd>
+                        <dd class="mt-2 text-[11px] text-white/35">live counter</dd>
+                    </div>
+                   
+                    <!-- Average Rating Box with Hover Popover -->
+                    <div class="telemetry-rating-card relative px-5 py-6 sm:px-7 border-l border-white/10 cursor-pointer">
+                        <dt class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Average rating</dt>
+                        <dd id="telemetry-avg" class="mt-2.5 font-mono text-[26px] font-medium leading-none tracking-tight text-white tabular-nums sm:text-[30px]">—</dd>
+                        <dd id="telemetry-sub" class="mt-2 text-[11px] text-white/35">no reviews yet</dd>
+
+                        <!-- Hover Popover Box -->
+                        <div class="rating-popover absolute left-6 top-full z-50 mt-2 w-80 rounded-2xl border border-white/15 bg-[#121217] p-5 shadow-2xl backdrop-blur-md">
+                            <div class="flex items-center justify-between">
+                                <div id="popover-stars" class="flex text-[#FFC857]">★★★★★</div>
+                                <span id="popover-title" class="font-heading text-sm font-bold text-white">No ratings yet</span>
+                            </div>
+                            <p id="popover-subtitle" class="mt-1 text-xs text-white/50">Be the first to rate it</p>
+                           
+                            <div class="mt-4 space-y-2 font-mono text-xs">
+                                <div class="flex items-center justify-between gap-2 text-white/60"><span>5 star</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><div id="bar-5" class="h-full bg-white/30" style="width:0%"></div></div><span id="pct-5">0%</span></div>
+                                <div class="flex items-center justify-between gap-2 text-white/60"><span>4 star</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><div id="bar-4" class="h-full bg-white/30" style="width:0%"></div></div><span id="pct-4">0%</span></div>
+                                <div class="flex items-center justify-between gap-2 text-white/60"><span>3 star</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><div id="bar-3" class="h-full bg-white/30" style="width:0%"></div></div><span id="pct-3">0%</span></div>
+                                <div class="flex items-center justify-between gap-2 text-white/60"><span>2 star</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><div id="bar-2" class="h-full bg-white/30" style="width:0%"></div></div><span id="pct-2">0%</span></div>
+                                <div class="flex items-center justify-between gap-2 text-white/60"><span>1 star</span><div class="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><div id="bar-1" class="h-full bg-white/30" style="width:0%"></div></div><span id="pct-1">0%</span></div>
+                            </div>
+                            <div class="mt-4 border-t border-white/10 pt-3">
+                                <a href="#reviews" class="text-xs text-[#9B88FF] hover:underline">See all reviews &gt;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative px-5 py-6 sm:px-7 border-t border-white/10 lg:border-t-0 lg:border-l">
+                        <dt class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Positive reviews</dt>
+                        <dd id="telemetry-pos" class="mt-2.5 font-mono text-[26px] font-medium leading-none tracking-tight text-white tabular-nums sm:text-[30px]">0</dd>
+                        <dd class="mt-2 text-[11px] text-white/35">4 stars and up</dd>
+                    </div>
+                    <div class="relative px-5 py-6 sm:px-7 border-l border-white/10 border-t border-white/10 lg:border-t-0">
+                        <dt class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Countries reached</dt>
+                        <dd class="mt-2.5 font-mono text-[26px] font-medium leading-none tracking-tight text-white tabular-nums sm:text-[30px]">0</dd>
+                        <dd class="mt-2 text-[11px] text-white/35">worldwide</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Features Grid -->
+            <section id="features" class="shell py-20 lg:py-24">
+                <div class="max-w-2xl">
+                    <p class="eyebrow">Why Auto-Keyclicker</p>
+                    <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white sm:text-[40px] sm:leading-[1.1]">Built for one job.<br><span class="text-white/40">Done perfectly.</span></h2>
+                </div>
+                <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors hover:border-white/20 hover:bg-white/[0.04]">
+                        <h3 class="mt-5 font-heading text-[17px] font-semibold tracking-tight text-white">Choose your key</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-white/50">Pick the key you want pressed and let it run — no scripting, no macros to learn.</p>
+                    </article>
+                    <article class="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors hover:border-white/20 hover:bg-white/[0.04]">
+                        <h3 class="mt-5 font-heading text-[17px] font-semibold tracking-tight text-white">Easy setup</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-white/50">A guided installer gets Auto-Keyclicker running on your computer in under a minute.</p>
+                    </article>
+                    <article class="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors hover:border-white/20 hover:bg-white/[0.04]">
+                        <h3 class="mt-5 font-heading text-[17px] font-semibold tracking-tight text-white">Tiny footprint</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-white/50">A 10 MB installer and almost no memory use, so it stays out of your way while it works.</p>
+                    </article>
+                    <article class="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-colors hover:border-white/20 hover:bg-white/[0.04]">
+                        <h3 class="mt-5 font-heading text-[17px] font-semibold tracking-tight text-white">More platforms coming</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-white/50">Windows is available today. macOS, Linux and ChromeOS builds are in development.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Platform Matrix -->
+            <section id="platforms" class="shell py-20 lg:py-24">
+                <div class="flex flex-wrap items-end justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <p class="eyebrow">Compatibility</p>
+                        <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white sm:text-[40px] sm:leading-[1.1]">Pick your platform.</h2>
+                        <p class="mt-4 text-[15px] leading-relaxed text-white/55">Windows is ready now, with desktop, mobile and ARM builds on the way.</p>
+                    </div>
+                </div>
+                <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-[#9B88FF]">💻</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#22FF77]/25 bg-[#22FF77]/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#22FF77]"><span class="live-dot"></span>Available</span>
+                        </div>
+                        <h3 class="mt-5 font-heading text-lg font-semibold tracking-tight text-white">Windows</h3>
+                        <p class="mt-1 text-sm text-white/50">Windows 10 / 11 · 64-bit</p>
+                        <div class="mt-6 pt-1">
+                            <a href="/downloads/Auto-Keyclicker-0.01-Setup.exe" download class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-[#7C5CFF] text-sm font-semibold text-white hover:bg-[#8A73FF]">Download for Windows</a>
+                        </div>
+                    </article>
+                    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+                        <div class="flex items-start justify-between gap-3"><span class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">⚡</span><span class="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase text-white/40">In development</span></div>
+                        <h3 class="mt-5 font-heading text-lg font-semibold text-white">Windows on ARM</h3>
+                        <p class="mt-1 text-sm text-white/50">ARM64 PCs</p>
+                        <div class="mt-6 pt-1"><button onclick="alert('Will notify you!')" class="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-sm font-medium hover:bg-white/10">Notify me</button></div>
+                    </article>
+                    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+                        <div class="flex items-start justify-between gap-3"><span class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">🍏</span><span class="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase text-white/40">In development</span></div>
+                        <h3 class="mt-5 font-heading text-lg font-semibold text-white">macOS</h3>
+                        <p class="mt-1 text-sm text-white/50">Apple Silicon & Intel</p>
+                        <div class="mt-6 pt-1"><button onclick="alert('Will notify you!')" class="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-sm font-medium hover:bg-white/10">Notify me</button></div>
+                    </article>
+                    <article class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+                        <div class="flex items-start justify-between gap-3"><span class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">🐧</span><span class="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase text-white/40">In development</span></div>
+                        <h3 class="mt-5 font-heading text-lg font-semibold text-white">Linux</h3>
+                        <p class="mt-1 text-sm text-white/50">Ubuntu & Fedora</p>
+                        <div class="mt-6 pt-1"><button onclick="alert('Will notify you!')" class="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-sm font-medium hover:bg-white/10">Notify me</button></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Download Panel -->
+            <section id="download" class="shell pb-20 lg:pb-28">
+                <div class="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#0D0D11] p-8 sm:p-12 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
+                    <div>
+                        <p class="eyebrow">Get started</p>
+                        <h2 class="mt-4 font-heading text-3xl font-bold text-white sm:text-4xl">Get Auto-Keyclicker 0.01</h2>
+                        <p class="mt-3 text-white/55 text-sm sm:text-base">Download the setup file and run it to install the application. No account, no extra tools.</p>
+                        <div class="mt-6 flex flex-wrap items-center gap-4">
+                            <a href="/downloads/Auto-Keyclicker-0.01-Setup.exe" download class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#7C5CFF] px-6 text-sm font-semibold text-white hover:bg-[#8A73FF]">
+                                Download for Windows
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                            </a>
+                            <a href="#platforms" class="text-sm font-medium text-white/70 hover:text-white">Other platforms</a>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-white/40">Version</span>
+                                <p class="mt-1 font-mono text-sm font-semibold text-white">0.01</p>
+                            </div>
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-white/40">Platform</span>
+                                <p class="mt-1 font-mono text-sm font-semibold text-white">Windows 10 / 11 (64-bit)</p>
+                            </div>
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-white/40">File size</span>
+                                <p class="mt-1 font-mono text-sm font-semibold text-white">10.3 MB</p>
+                            </div>
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-white/40">Type</span>
+                                <p class="mt-1 font-mono text-sm font-semibold text-white">Installer (.exe)</p>
+                            </div>
+                        </div>
+                        <p class="mt-6 text-xs text-white/40 leading-relaxed">Windows may show a "not downloaded often" warning for new software. Only run installers you trust. By installing you agree to the <button type="button" onclick="openTermsModal()" class="text-white/80 underline hover:text-white">Terms and Conditions</button>.</p>
+                    </div>
+                    <div class="mt-10 lg:mt-0 relative h-64 sm:h-80 rounded-2xl overflow-hidden border border-white/10">
+                        <img loading="lazy" src="bg3d.jpeg" alt="Geometric 3D background graphic" class="absolute inset-0 w-full h-full object-cover scale-105">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="shell py-20 lg:py-24">
+                <div class="max-w-2xl">
+                    <p class="eyebrow">Live reviews</p>
+                    <h2 class="mt-4 font-heading text-3xl font-bold tracking-tight text-white sm:text-[40px]">What people are saying.</h2>
+                    <p class="mt-4 text-[15px] leading-relaxed text-white/55">Ratings update instantly. Infinite message limit. Like and reply to any review or comment!</p>
+                </div>
+
+                <div class="mt-10 grid gap-6">
+                    <!-- Write a Review Form -->
+                    <form id="review-form" class="rounded-2xl border border-white/10 bg-white/[0.025] p-6 max-w-2xl">
+                        <h3 class="font-heading text-lg font-semibold text-white">Write a review</h3>
+                        <p class="mt-1 text-sm text-white/45">Tell other people how it went. It appears instantly.</p>
+                        <div class="mt-5 space-y-4">
+                            <div>
+                                <label for="review-name" class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Your name</label>
+                                <input class="mt-2 flex h-9 w-full rounded-md border border-white/10 bg-[#0A0A0B] px-3 py-1 text-base text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[#9B88FF]" id="review-name" maxlength="40" placeholder="Alex">
+                            </div>
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Your rating</span>
+                                <div id="star-selector" class="mt-2 flex items-center gap-1">
+                                    <button type="button" data-star="1" class="star-btn rounded p-1 text-[#FFC857]">★</button>
+                                    <button type="button" data-star="2" class="star-btn rounded p-1 text-[#FFC857]">★</button>
+                                    <button type="button" data-star="3" class="star-btn rounded p-1 text-[#FFC857]">★</button>
+                                    <button type="button" data-star="4" class="star-btn rounded p-1 text-[#FFC857]">★</button>
+                                    <button type="button" data-star="5" class="star-btn rounded p-1 text-[#FFC857]">★</button>
+                                    <span id="rating-text" class="ml-2 font-mono text-xs text-white/40">5/5</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="review-comment" class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Your review</label>
+                                <textarea class="mt-2 flex min-h-[100px] w-full rounded-md border border-white/10 bg-[#0A0A0B] px-3 py-2 text-base text-white placeholder:text-white/25 focus:outline-none focus:ring-1 focus:ring-[#9B88FF]" id="review-comment" required placeholder="Write your review here..."></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="mt-5 inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#7C5CFF] text-sm font-semibold text-white hover:bg-[#8A73FF]">Post review</button>
+                    </form>
+                </div>
+
+                <!-- Reviews Feed Container -->
+                <div id="reviews-list-container" class="mt-8 space-y-4"></div>
+            </section>
+
+            <!-- Support Section -->
+            <section id="support" class="shell py-20 lg:py-24">
+                <div class="rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-10 lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
+                    <div>
+                        <p class="eyebrow">Support the project</p>
+                        <h2 class="mt-4 font-heading text-3xl font-bold text-white">Keep it free for everyone.</h2>
+                        <p class="mt-4 text-[15px] text-white/55 leading-relaxed">Auto-Keyclicker is built by one person and costs nothing to use. If it saves you repetitive strain, a donation keeps new platform builds coming.</p>
+                        <div class="mt-6 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-amber-400">
+                            Donations are under construction
+                        </div>
+                        <div class="mt-8 rounded-2xl border border-white/10 bg-[#0A0A0B] p-6">
+                            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-white/40">
+                                <span class="live-dot"></span>Donated worldwide
+                            </div>
+                            <p class="mt-2 font-mono text-3xl font-medium text-white">$0.00</p>
+                            <p class="mt-1 text-xs text-white/40">0 supporters · always shown in USD</p>
+                        </div>
+                    </div>
+                    <div class="mt-10 lg:mt-0 rounded-2xl border border-white/10 bg-[#0D0D11] p-6 sm:p-8">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-heading text-lg font-semibold text-white">Make a donation</h3>
+                            <span class="rounded border border-white/10 px-2 py-0.5 font-mono text-[10px] text-white/50">USD</span>
+                        </div>
+                        <p class="mt-1 text-xs text-white/45">Shown in US Dollar for United States. Charged in USD.</p>
+                        <div class="mt-6 grid grid-cols-4 gap-3 font-mono text-xs">
+                            <button type="button" class="h-10 rounded-lg border border-white/10 bg-white/[0.02] text-white/70 hover:border-white/30">$5</button>
+                            <button type="button" class="h-10 rounded-lg border border-white/10 bg-white/[0.02] text-white/70 hover:border-white/30">$10</button>
+                            <button type="button" class="h-10 rounded-lg border border-white/10 bg-white/[0.02] text-white/70 hover:border-white/30">$25</button>
+                            <button type="button" class="h-10 rounded-lg border border-white/10 bg-white/[0.02] text-white/70 hover:border-white/30">$50</button>
+                        </div>
+                        <div class="mt-4">
+                            <label class="font-mono text-[10px] uppercase tracking-wider text-white/40">Custom amount</label>
+                            <div class="mt-1.5 flex h-11 items-center rounded-lg border border-white/10 bg-[#0A0A0B] px-3 font-mono text-sm text-white">
+                                <span class="text-white/40 mr-1">$</span>
+                                <input type="text" value="10" class="w-full bg-transparent outline-none text-white">
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between font-mono text-xs text-white/40">
+                            <span>≈ $0.00 USD</span>
+                            <span>Totals counted in USD</span>
+                        </div>
+                        <button type="button" onclick="alert('Donations are currently under construction!')" class="mt-6 w-full h-12 rounded-lg bg-[#7C5CFF]/60 text-sm font-semibold text-white cursor-not-allowed">
+                            Donations under construction
+                        </button>
+                        <p class="mt-4 text-xs text-white/40 leading-relaxed">Donations are under construction — card payments aren't connected yet, so nothing is charged. This opens once an adult finishes the payment setup.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Terms and Conditions Page View -->
+        <div id="terms-page-view" class="shell py-16 hidden">
+            <div class="max-w-3xl mx-auto rounded-3xl terms-card p-8 sm:p-12">
+                <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                    <button type="button" onclick="closeTermsModal()" class="t-btn action-btn inline-flex items-center gap-2 text-sm font-mono">&larr; Back to Home</button>
+                   
+                    <div class="flex items-center gap-3">
+                        <!-- Translate Dropdown -->
+                        <div class="translate-dropdown relative" id="translateDropdown">
+                            <button type="button" class="translate-trigger t-btn" id="translateTrigger">
+                                <span id="selectedLangLabel">🌐 Translate: English (US)</span>
+                                <span>▾</span>
+                            </button>
+                            <div class="translate-menu t-menu absolute right-0 top-[calc(100%+6px)] w-64 rounded-lg shadow-xl z-50 hidden" id="translateMenu">
+                                <div class="lang-search-wrap p-2 border-b border-[var(--border-color)]">
+                                    <input type="text" class="lang-search-input t-input w-full p-2 text-xs rounded" id="langSearchInput" placeholder="Search language...">
+                                </div>
+                                <ul class="lang-list max-h-56 overflow-y-auto m-0 p-1 list-none" id="langList"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Voice TTS Button -->
+                        <button type="button" class="t-btn action-btn" id="voiceBtn" onclick="toggleGoogleTTS()">🔊 Listen</button>
+
+                        <!-- Theme Toggle Button -->
+                        <button type="button" class="t-btn action-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+                    </div>
+                </div>
+
+                <main id="readableContent" class="space-y-4 text-sm leading-relaxed">
+                    <h1><u>END USER LICENSE AGREEMENT (EULA)</u> &amp; <u>TERMS AND CONDITIONS</u></h1>
+                    <p class="subtitle">Last Updated: December 3, 2026 @9:36 pm (US, FL EST. Time)</p>
+
+                    <p>Please read these Terms and Conditions ("Terms") carefully before installing or using the <strong>Auto-Keyclicker</strong> software ("Software") provided via the setup installer ("Installer"). By clicking "<strong>I Agree</strong>," installing, or using the Software, you agree to be bound by these Terms. If you do not agree, the installation will end immediately.</p>
+
+                    <h2>1. LICENSE GRANT</h2>
+                    <p>Subject to your compliance with these Terms, the developer grants you a limited, non-exclusive, non-transferable, revocable license to download, install, and use the Software on a compatible device for your personal or internal business use.</p>
+
+                    <h2>2. ACCEPTABLE USE &amp; THIRD-PARTY RULES</h2>
+                    <ul>
+                        <li><strong>Lawful Use:</strong> You agree to use the Software only for lawful purposes.</li>
+                        <li><strong>Third-Party Terms:</strong> Automated input tools (such as auto-clickers and key-pressers) may be prohibited by the Terms of Service of certain video games, websites, online platforms, or workplace software. You are solely responsible for ensuring your use of the Software complies with the rules of any third-party application or service.</li>
+                        <li><strong>No Liability for Bans:</strong> The developer is not responsible or liable for any account suspensions, bans, penalties, or restrictions imposed on you by third parties resulting from your use of the Software.</li>
+                    </ul>
+
+                    <h2>3. RESTRICTIONS &amp; ANTI-TAMPERING ENFORCEMENT</h2>
+                    <p>You agree that you will not:</p>
+                    <ul>
+                        <li>Reverse engineer, decompile, disassemble, or attempt to derive the source code of the Software (except as expressly permitted by applicable open-source licenses, if any).</li>
+                        <li>Distribute, sell, lease, rent, or sublicense the Software or Installer to third parties without prior written permission.</li>
+                        <li>Use the Software to conduct denial-of-service attacks, spam, unauthorized data scraping, or any malicious activity.</li>
+                    </ul>
+
+                    <p><strong>Automated Anti-Tampering &amp; Enforcement Measures:</strong></p>
+                    <ul>
+                        <li><strong>First Violation (5-Week Lockout):</strong> Any detected <span class="u-bold">attempt to reverse engineer, decompile, disassemble, or tamper with the Software</span> will <u>trigger automated protection measures.</u> The Software <span class="u-bold">will immediately uninstall and delete itself from your system, and both your current Installer and any newly downloaded Installer will be blocked from running</span> <strong>for a period of five (5) weeks.</strong></li>
+                        <li><span class="red-text">Repeated Violations</span> <strong>(Permanent Deletion &amp; 5-Month Ban):</strong> If you <span class="red-text" style="text-decoration: underline;">continue or make repeated attempts to reverse engineer, decompile, disassemble, or tamper with the Software, the Software will permanently delete itself and your device/account will be banned from downloading or running a new Installer f</span>or a period of five (5) months.</li>
+                        <li><strong>Owner Discretion (Ban Reduction, Extension, or Permanent Ban):</strong> The Software <strong>owner reserves the sole right and discretion to modify the duration of any lockout or ban</strong>—including <u>shortening, lifting early, extending, or making any ban permanent</u>—at any time and without prior notice.</li>
+                    </ul>
+
+                    <h2>4. DISCLAIMER OF WARRANTIES ("AS-IS")</h2>
+                    <p>THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," <span class="red-box">WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE DEVELOPER DISCLAIMS ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</span> THE DEVELOPER DOES NOT GUARANTEE THAT THE SOFTWARE WILL BE UNINTERRUPTED, ERROR-FREE, OR COMPATIBLE WITH ALL SYSTEM CONFIGURATIONS.</p>
+
+                    <h2>5. LIMITATION OF LIABILITY</h2>
+                    <p><strong>TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN </strong><span class="red-box">NO EVENT SHALL THE DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, OR SYSTEM FUNCTIONALITY ARISING OUT OF OR IN CONNECTION WITH THE INSTALLATION OR USE OF THE SOFTWARE.</span></p>
+
+                    <h2>6. UPDATES AND MODIFICATIONS</h2>
+                    <p>The developer may release updates, patches, or new versions of the Software from time to time. These <span class="u-bold">Terms</span> apply to all updates unless accompanied by separate terms. The <span class="u-bold">developer reserves the right to modify or discontinue the Software at any time without notice.</span></p>
+
+                    <h2>7. TERMINATION</h2>
+                    <p><span class="yellow-box">This license is effective until terminated. Your rights under this license will terminate automatically without notice if you fail to comply with any of these Terms. Upon termination, you must cease all use of the Software and uninstall/destroy all copies in your possession.</span></p>
+
+                    <h2>8. GOVERNING LAW</h2>
+                    <p><span class="red-box">These Terms shall be governed by and construed in accordance with the laws of the State of Florida, United States, without regard to its conflict of law principles.</span></p>
+                </main>
+               
+                <div class="mt-10 pt-6 border-t border-[var(--border-color)]">
+                    <button type="button" onclick="window.close(); closeTermsModal();" class="inline-flex h-11 items-center justify-center rounded-lg bg-[#7C5CFF] px-6 text-sm font-semibold text-white hover:bg-[#8A73FF]">Auto keyclicker</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="google_translate_element" style="display:none;"></div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 text-center">
+        <div class="shell flex flex-col items-center gap-7">
+            <nav class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+                <a href="#platforms" class="text-sm text-white/50 hover:text-white">Platforms</a>
+                <a href="#reviews" class="text-sm text-white/50 hover:text-white">Reviews</a>
+                <a href="#support" class="text-sm text-white/50 hover:text-white">Support</a>
+                <a href="#download" class="text-sm text-white/50 hover:text-white">Download</a>
+                <button type="button" onclick="openTermsModal()" class="text-sm text-white/50 hover:text-white bg-transparent border-0 cursor-pointer">Terms</button>
+            </nav>
+            <p class="font-mono text-[12px] tracking-[0.14em] text-white/40">Auto-Keyclicker · Version 0.01</p>
+        </div>
+    </footer>
+
+    <!-- Google Translate Script Init -->
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Interactive Script -->
+    <script>
+        // 1. Star Rating Selector Logic
+        const starBtns = document.querySelectorAll('.star-btn');
+        let currentRating = 5;
+        starBtns.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                currentRating = index + 1;
+                document.getElementById('rating-text').textContent = currentRating + '/5';
+                starBtns.forEach((b, i) => {
+                    b.style.color = i < currentRating ? '#FFC857' : 'rgba(255,255,255,0.2)';
+                });
+            });
+        });
+
+        // 2. Reviews State & Auto User Naming
+        let userCounter = parseInt(localStorage.getItem('ak_user_counter') || '1', 10);
+        let currentUserLabel = localStorage.getItem('ak_current_user') || null;
+
+        const reviewsData = [
+            {
+                id: 1,
+                name: 'Anonymous',
+                time: 'Just now',
+                rating: 5,
+                text: 'fhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk',
+                expanded: false,
+                likes: 12,
+                dislikes: 0,
+                userVote: 0,
+                replies: []
+            },
+            {
+                id: 2,
+                name: 'Wyatt J.T.',
+                time: 'Just now',
+                rating: 5,
+                text: 'fhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKuf efhvk gkfhsduifasuiof hsai fhwerhawh fjdfkskhfYKu',
+                expanded: true,
+                likes: 8,
+                dislikes: 1,
+                userVote: 0,
+                replies: []
+            },
+            {
+                id: 3,
+                name: 'user',
+                time: '8 months ago',
+                rating: 5,
+                text: 'so cool and good i love it 5/5',
+                expanded: false,
+                likes: 24,
+                dislikes: 2,
+                userVote: 0,
+                replies: []
+            }
+        ];
+
+        const TRUNCATE_LIMIT = 150;
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        function renderStars(rating) {
+            if (!rating) return '';
+            let s = '';
+            for (let i = 1; i <= 5; i++) {
+                s += i <= rating ? '★' : '☆';
+            }
+            return s;
+        }
+
+        function updateTelemetryAndPopover() {
+            const ratedReviews = reviewsData.filter(r => r.rating);
+            const total = ratedReviews.length;
+
+            if (total === 0) {
+                document.getElementById('telemetry-avg').textContent = '—';
+                document.getElementById('telemetry-sub').textContent = 'no reviews yet';
+                document.getElementById('telemetry-pos').textContent = '0';
+                document.getElementById('popover-title').textContent = 'No ratings yet';
+                document.getElementById('popover-subtitle').textContent = 'Be the first to rate it';
+                for(let i=1; i<=5; i++) {
+                    document.getElementById(`bar-${i}`).style.width = '0%';
+                    document.getElementById(`pct-${i}`).textContent = '0%';
+                }
+                return;
+            }
+
+            const sum = ratedReviews.reduce((acc, r) => acc + r.rating, 0);
+            const avg = (sum / total).toFixed(1);
+            const positive = ratedReviews.filter(r => r.rating >= 4).length;
+
+            document.getElementById('telemetry-avg').textContent = avg;
+            document.getElementById('telemetry-sub').textContent = `Based on ${total} review${total === 1 ? '' : 's'}`;
+            document.getElementById('telemetry-pos').textContent = positive;
+            document.getElementById('popover-title').textContent = `${avg} out of 5`;
+            document.getElementById('popover-subtitle').textContent = `Based on ${total} review${total === 1 ? '' : 's'}`;
+            document.getElementById('popover-stars').textContent = renderStars(Math.round(avg));
+
+            for(let i=5; i>=1; i--) {
+                const count = ratedReviews.filter(r => r.rating === i).length;
+                const pct = Math.round((count / total) * 100);
+                document.getElementById(`bar-${i}`).style.width = pct + '%';
+                document.getElementById(`pct-${i}`).textContent = pct + '%';
+            }
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-list-container');
+            container.innerHTML = reviewsData.map(review => {
+                const isLong = review.text.length > TRUNCATE_LIMIT;
+                const displayText = (isLong && !review.expanded)
+                    ? escapeHTML(review.text.slice(0, TRUNCATE_LIMIT)) + '...'
+                    : escapeHTML(review.text);
+
+                const toggleBtn = isLong
+                    ? `<button type="button" onclick="toggleExpand(${review.id})" class="mt-2 text-xs font-mono text-[#9B88FF] hover:underline">${review.expanded ? 'show less ↑' : 'show more ↓'}</button>`
+                    : '';
+
+                const starsHTML = review.rating ? `<div class="mt-0.5 text-[#FFC857] text-xs">${renderStars(review.rating)}</div>` : '';
+
+                const repliesHTML = review.replies.map(rep => `
+                    <div class="mt-3 rounded-xl border border-white/5 bg-white/[0.02] p-3.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="grid h-6 w-6 place-items-center rounded-full bg-[#7C5CFF]/20 font-mono text-[11px] font-semibold text-[#9B88FF]">${escapeHTML(rep.name.charAt(0).toUpperCase())}</span>
+                                <span class="text-xs font-semibold text-white">${escapeHTML(rep.name)}</span>
+                                <span class="text-[11px] text-white/35">• ${rep.time}</span>
+                            </div>
+                            <div class="flex items-center gap-3 font-mono text-xs">
+                                <button onclick="voteReply(${review.id}, ${rep.id}, 1)" class="text-white/60 hover:text-white">👍 ${rep.likes}</button>
+                                <button onclick="voteReply(${review.id}, ${rep.id}, -1)" class="text-white/60 hover:text-white">👎 ${rep.dislikes}</button>
+                            </div>
+                        </div>
+                        ${rep.rating ? `<div class="mt-1 text-[#FFC857] text-[10px]">${renderStars(rep.rating)}</div>` : ''}
+                        <p class="mt-1.5 text-xs leading-relaxed text-white/70">${escapeHTML(rep.text)}</p>
+                    </div>
+                `).join('');
+
+                return `
+                <article class="rounded-2xl border border-white/10 bg-white/[0.025] p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.05] font-heading text-sm font-bold text-[#9B88FF]">
+                                ${escapeHTML(review.name.charAt(0).toUpperCase())}
+                            </span>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-semibold text-white">${escapeHTML(review.name)}</span>
+                                    <span class="text-xs text-white/35">•</span>
+                                    <span class="text-xs text-white/45">${review.time}</span>
+                                </div>
+                                ${starsHTML}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 font-mono text-xs">
+                            <button onclick="voteReview(${review.id}, 1)" class="inline-flex items-center gap-1 text-white/60 hover:text-white">👍 <span>${review.likes}</span></button>
+                            <button onclick="voteReview(${review.id}, -1)" class="inline-flex items-center gap-1 text-white/60 hover:text-white">👎 <span>${review.dislikes}</span></button>
+                        </div>
+                    </div>
+
+                    <p class="mt-4 text-sm leading-relaxed text-white/80">${displayText}</p>
+                    ${toggleBtn}
+
+                    <div class="mt-4 flex items-center justify-between border-t border-white/5 pt-3">
+                        <button onclick="toggleReplyBox(${review.id})" class="font-mono text-xs text-[#9B88FF] hover:underline">Reply (${review.replies.length})</button>
+                    </div>
+
+                    <!-- Comment / Reply Input Box -->
+                    <div id="reply-box-${review.id}" class="mt-3 hidden rounded-xl border border-white/10 bg-[#0A0A0B] p-4">
+                        <p class="font-mono text-[10px] uppercase tracking-wider text-white/40 mb-2">Leave a comment / reply</p>
+                        <div class="space-y-3">
+                            <div class="flex gap-2">
+                                <input type="text" id="reply-name-${review.id}" placeholder="Name (blank for User 1, User 2...)" class="h-9 flex-1 rounded-md border border-white/10 bg-white/[0.03] px-3 text-xs text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[#9B88FF]">
+                                <select id="reply-rating-${review.id}" class="h-9 rounded-md border border-white/10 bg-white/[0.03] px-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#9B88FF]">
+                                    <option value="">No rating</option>
+                                    <option value="5">★★★★★ (5/5)</option>
+                                    <option value="4">★★★★☆ (4/5)</option>
+                                    <option value="3">★★★☆☆ (3/5)</option>
+                                    <option value="2">★★☆☆☆ (2/5)</option>
+                                    <option value="1">★☆☆☆☆ (1/5)</option>
+                                </select>
+                            </div>
+                            <textarea id="reply-text-${review.id}" rows="2" placeholder="Write your comment here..." class="w-full rounded-md border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-[#9B88FF]" required></textarea>
+                            <div class="flex justify-end">
+                                <button onclick="postReply(${review.id})" class="h-8 rounded-md bg-[#7C5CFF] px-4 text-xs font-semibold text-white hover:bg-[#8A73FF]">Post Comment</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 space-y-2 pl-4 border-l border-white/10">${repliesHTML}</div>
+                </article>`;
+            }).join('');
+
+            updateTelemetryAndPopover();
+        }
+
+        function toggleExpand(id) {
+            const r = reviewsData.find(x => x.id === id);
+            if (r) { r.expanded = !r.expanded; renderReviews(); }
+        }
+
+        function toggleReplyBox(id) {
+            const box = document.getElementById(`reply-box-${id}`);
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function voteReview(id, val) {
+            const r = reviewsData.find(x => x.id === id);
+            if (r) {
+                if (r.userVote === val) {
+                    r.userVote = 0;
+                    if (val === 1) r.likes--; else r.dislikes--;
+                } else {
+                    if (r.userVote === 1) r.likes--;
+                    if (r.userVote === -1) r.dislikes--;
+                    r.userVote = val;
+                    if (val === 1) r.likes++; else r.dislikes++;
+                }
+                renderReviews();
+            }
+        }
+
+        function voteReply(reviewId, replyId, val) {
+            const r = reviewsData.find(x => x.id === reviewId);
+            if (r) {
+                const rep = r.replies.find(x => x.id === replyId);
+                if (rep) {
+                    if (rep.userVote === val) {
+                        rep.userVote = 0;
+                        if (val === 1) rep.likes--; else rep.dislikes--;
+                    } else {
+                        if (rep.userVote === 1) rep.likes--;
+                        if (rep.userVote === -1) rep.dislikes--;
+                        rep.userVote = val;
+                        if (val === 1) rep.likes++; else rep.dislikes++;
+                    }
+                    renderReviews();
+                }
+            }
+        }
+
+        function postReply(reviewId) {
+            const nameInput = document.getElementById(`reply-name-${reviewId}`).value.trim();
+            const ratingInput = document.getElementById(`reply-rating-${reviewId}`).value;
+            const textInput = document.getElementById(`reply-text-${reviewId}`).value.trim();
+            if(!textInput) return;
+
+            let authorName = nameInput;
+            if(!authorName) {
+                if(!currentUserLabel) {
+                    currentUserLabel = `User ${userCounter}`;
+                    localStorage.setItem('ak_current_user', currentUserLabel);
+                    localStorage.setItem('ak_user_counter', userCounter + 1);
+                    userCounter++;
+                }
+                authorName = currentUserLabel;
+            }
+
+            const r = reviewsData.find(x => x.id === reviewId);
+            if(r) {
+                r.replies.push({
+                    id: Date.now(),
+                    name: authorName,
+                    time: 'Just now',
+                    rating: ratingInput ? parseInt(ratingInput, 10) : null,
+                    text: textInput,
+                    likes: 0,
+                    dislikes: 0,
+                    userVote: 0
+                });
+                renderReviews();
+            }
+        }
+
+        // Review Submission with Auto User Naming
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('review-name').value.trim();
+            const commentVal = document.getElementById('review-comment').value.trim();
+            if(!commentVal) return;
+
+            let authorName = nameInput;
+            if(!authorName) {
+                if(!currentUserLabel) {
+                    currentUserLabel = `User ${userCounter}`;
+                    localStorage.setItem('ak_current_user', currentUserLabel);
+                    localStorage.setItem('ak_user_counter', userCounter + 1);
+                    userCounter++;
+                }
+                authorName = currentUserLabel;
+            }
+
+            reviewsData.unshift({
+                id: Date.now(),
+                name: authorName,
+                time: 'Just now',
+                rating: currentRating,
+                text: commentVal,
+                expanded: false,
+                likes: 0,
+                dislikes: 0,
+                userVote: 0,
+                replies: []
+            });
+
+            document.getElementById('review-name').value = '';
+            document.getElementById('review-comment').value = '';
+            renderReviews();
+        });
+
+        // Terms Modal & Page Switching - opens official URL in a new tab
+        function openTermsModal() {
+            window.open('https://auto-keyclicker.com/termsandconditions', '_blank');
+        }
+
+        function closeTermsModal() {
+            document.getElementById('terms-page-view').classList.add('hidden');
+            document.getElementById('main-site-view').classList.remove('hidden');
+            document.getElementById('site-header').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Terms Page Translation, TTS, and Theme Logic
+        const LANGUAGES = [
+            { id: "en-US", gtCode: "en", ttsCode: "en", name: "English (US)" },
+            { id: "en-GB", gtCode: "en", ttsCode: "en", name: "English (UK / Europe)" },
+            { id: "es", gtCode: "es", ttsCode: "es", name: "Spanish" },
+            { id: "fr", gtCode: "fr", ttsCode: "fr", name: "French" },
+            { id: "de", gtCode: "de", ttsCode: "de", name: "German" },
+            { id: "zh-CN", gtCode: "zh-CN", ttsCode: "zh-CN", name: "Chinese (Simplified)" },
+            { id: "ja", gtCode: "ja", ttsCode: "ja", name: "Japanese" },
+            { id: "ru", gtCode: "ru", ttsCode: "ru", name: "Russian" },
+            { id: "pt", gtCode: "pt", ttsCode: "pt", name: "Portuguese" },
+            { id: "it", gtCode: "it", ttsCode: "it", name: "Italian" }
+        ];
+
+        let currentLang = LANGUAGES[0];
+        let isSpeaking = false;
+        let currentAudio = null;
+
+        const dropdown = document.getElementById('translateDropdown');
+        const trigger = document.getElementById('translateTrigger');
+        const menu = document.getElementById('translateMenu');
+        const searchInput = document.getElementById('langSearchInput');
+        const langList = document.getElementById('langList');
+        const selectedLangLabel = document.getElementById('selectedLangLabel');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const readableContent = document.getElementById('readableContent');
+
+        function renderLanguages(filter = '') {
+            const term = filter.trim().toLowerCase();
+            const filtered = LANGUAGES.filter(l => l.name.toLowerCase().includes(term));
+            langList.innerHTML = '';
+
+            if (filtered.length === 0) {
+                langList.innerHTML = '<li class="p-2 text-center opacity-60">No languages found</li>';
+                return;
+            }
+
+            filtered.forEach(lang => {
+                const li = document.createElement('li');
+                li.className = 't-lang-item p-2 rounded cursor-pointer text-xs' + (lang.id === currentLang.id ? ' active font-bold' : '');
+                li.textContent = lang.name;
+                li.addEventListener('click', () => selectLanguage(lang));
+                langList.appendChild(li);
+            });
+        }
+
+        function triggerGoogleTranslate(gtCode) {
+            document.cookie = `googtrans=/en/${gtCode}; path=/`;
+            const gtCombo = document.querySelector('.goog-te-combo');
+            if (gtCombo) {
+                gtCombo.value = gtCode;
+                gtCombo.dispatchEvent(new Event('change'));
+                return true;
+            }
+            return false;
+        }
+
+        function selectLanguage(lang) {
+            stopGoogleTTS();
+            currentLang = lang;
+            selectedLangLabel.textContent = `🌐 Translate: ${lang.name}`;
+            menu.classList.add('hidden');
+
+            if (lang.gtCode === 'en') {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                location.reload();
+                return;
+            }
+            triggerGoogleTranslate(lang.gtCode);
+        }
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('hidden');
+            if (!menu.classList.contains('hidden')) {
+                searchInput.value = '';
+                renderLanguages();
+                searchInput.focus();
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => renderLanguages(e.target.value));
+        document.addEventListener('click', () => menu.classList.add('hidden'));
+
+        function toggleGoogleTTS() {
+            if (isSpeaking) {
+                stopGoogleTTS();
+                return;
+            }
+            const fullText = readableContent.innerText.trim();
+            if (!fullText) return;
+
+            const chunks = fullText.match(/.{1,180}(\s|$)/g) || [fullText];
+            isSpeaking = true;
+            voiceBtn.textContent = '⏹️ Stop';
+            voiceBtn.classList.add('speaking');
+
+            playTTSChunk(chunks, 0, currentLang.ttsCode);
+        }
+
+        function playTTSChunk(chunks, index, ttsCode) {
+            if (!isSpeaking || index >= chunks.length) {
+                stopGoogleTTS();
+                return;
+            }
+
+            const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(ttsCode)}&q=${encodeURIComponent(chunks[index])}`;
+            currentAudio = new Audio(ttsUrl);
+            currentAudio.onended = () => playTTSChunk(chunks, index + 1, ttsCode);
+            currentAudio.onerror = () => stopGoogleTTS();
+            currentAudio.play().catch(() => stopGoogleTTS());
+        }
+
+        function stopGoogleTTS() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            isSpeaking = false;
+            voiceBtn.textContent = '🔊 Listen';
+            voiceBtn.classList.remove('speaking');
+        }
+
+        const termsPageView = document.getElementById('terms-page-view');
+        const themeBtn = document.getElementById('themeToggle');
+
+        function setTheme(theme) {
+            termsPageView.setAttribute('data-theme', theme);
+            themeBtn.textContent = theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+
+        setTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+        function toggleTheme() {
+            const current = termsPageView.getAttribute('data-theme');
+            setTheme(current === 'light' ? 'dark' : 'light');
+        }
+
+        // Auto-detect Windows version for OS-specific styling
+        (function() {
+            const ua = navigator.userAgent;
+            if (ua.indexOf("Windows NT 10.0") !== -1) {
+                // Windows 10 or 11 both report as NT 10.0, we can check build if needed, 
+                // but usually browsers render similarly. Let's tag the body:
+                /* https://preview-sandbox--6b04e6f4321e37ad6a9db9d6.base44.app/#platforms is the link that we refer to for the
+                website */
+                document.body.classList.add('is-windows');
+            }
+        })();
+
+        // Initial Reviews Render
+        renderReviews();
+    </script>
+</body>
+</html>
+```[cite: 10]

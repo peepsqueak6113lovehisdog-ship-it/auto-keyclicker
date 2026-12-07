@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-Keyclicker - Terms and Conditions</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --card-bg: #ffffff;
+      --text-color: #111111;
+      --muted-color: #555555;
+      --border-color: #e2e8f0;
+      --red-text: #c9211e;
+      --red-box-bg: #ff0000;
+      --red-box-text: #000000;
+      --yellow-box-bg: #ffff00;
+      --yellow-box-text: #000000;
+      --btn-bg: #f1f5f9;
+      --btn-text: #0f172a;
+      --hover-bg: #e2e8f0;
+      --accent-color: #2563eb;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-color: #f1f5f9;
+      --muted-color: #94a3b8;
+      --border-color: #334155;
+      --red-text: #ff4d4d;
+      --red-box-bg: #dc2626;
+      --red-box-text: #ffffff;
+      --yellow-box-bg: #facc15;
+      --yellow-box-text: #000000;
+      --btn-bg: #334155;
+      --btn-text: #f8fafc;
+      --hover-bg: #475569;
+      --accent-color: #60a5fa;
+    }
+
+    body {
+      top: 0 !important;
+      font-family: Arial, sans-serif;
+      line-height: 1.65;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 30px 15px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .goog-te-banner-frame.skiptranslate,
+    .skiptranslate > iframe {
+      display: none !important;
+    }
+
+    #google_translate_element {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      padding: 35px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--border-color);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-color);
+    }
+
+    .action-btn.speaking {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border-color: var(--accent-color);
+    }
+
+    .translate-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .translate-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 230px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .translate-trigger:hover {
+      border-color: var(--accent-color);
+    }
+
+    .translate-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 280px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .translate-menu.open {
+      display: block;
+    }
+
+    .lang-search-wrap {
+      padding: 8px;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--card-bg);
+    }
+
+    .lang-search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .lang-search-input:focus {
+      border-color: var(--accent-color);
+    }
+
+    .lang-list {
+      list-style: none;
+      margin: 0;
+      padding: 4px 0;
+      max-height: 250px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .lang-list::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .lang-list::-webkit-scrollbar-thumb {
+      background-color: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .lang-item {
+      padding: 8px 14px;
+      font-size: 0.92rem;
+      color: var(--text-color);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lang-item:hover,
+    .lang-item.active {
+      background-color: var(--hover-bg);
+    }
+
+    .lang-item.active {
+      font-weight: bold;
+      color: var(--accent-color);
+    }
+
+    .lang-empty {
+      padding: 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted-color);
+    }
+
+    .translate-note {
+      display: none;
+      margin: 0 0 20px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px dashed var(--border-color);
+    }
+
+    .translate-note.show {
+      display: block;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-weight: bold;
+      color: var(--muted-color);
+      margin-top: -10px;
+      margin-bottom: 25px;
+    }
+
+    .red-text {
+      color: var(--red-text);
+      font-weight: bold;
+    }
+
+    .red-box {
+      background-color: var(--red-box-bg);
+      color: var(--red-box-text);
+      font-weight: bold;
+      text-decoration: underline;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .yellow-box {
+      background-color: var(--yellow-box-bg);
+      color: var(--yellow-box-text);
+      font-weight: bold;
+      text-decoration: underline;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .u-bold {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="google_translate_element"></div>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="translate-dropdown notranslate" id="translateDropdown">
+        <button type="button" class="translate-trigger" id="translateTrigger" aria-expanded="false">
+          <span id="selectedLangLabel">🌐 Translate: English (US)</span>
+          <span>▾</span>
+        </button>
+
+        <div class="translate-menu" id="translateMenu">
+          <div class="lang-search-wrap">
+            <input
+              type="text"
+              class="lang-search-input"
+              id="langSearchInput"
+              placeholder="Search language..."
+              autocomplete="off"
+            />
+          </div>
+          <ul class="lang-list" id="langList"></ul>
+        </div>
+      </div>
+
+      <div class="top-actions notranslate">
+        <button type="button" class="action-btn" id="voiceBtn" onclick="toggleGoogleTTS()">🔊 Listen</button>
+        <button type="button" class="action-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+      </div>
+    </div>
+
+    <main id="readableContent">
+      <h1><u>END USER LICENSE AGREEMENT (EULA)</u> &amp; <u>TERMS AND CONDITIONS</u></h1>
+      <p class="subtitle">Last Updated: December 3, 2026 @9:36 pm (US, FL EST. Time)</p>
+
+      <p>Please read these Terms and Conditions ("Terms") carefully before installing or using the <strong>Auto-Keyclicker</strong> software ("Software") provided via the setup installer ("Installer"). By clicking "<strong>I Agree</strong>," installing, or using the Software, you agree to be bound by these Terms. If you do not agree, the installation will end immediately.</p>
+
+      <h2>1. LICENSE GRANT</h2>
+      <p>Subject to your compliance with these Terms, the developer grants you a limited, non-exclusive, non-transferable, revocable license to download, install, and use the Software on a compatible device for your personal or internal business use.</p>
+
+      <h2>2. ACCEPTABLE USE &amp; THIRD-PARTY RULES</h2>
+      <ul>
+        <li><strong>Lawful Use:</strong> You agree to use the Software only for lawful purposes.</li>
+        <li><strong>Third-Party Terms:</strong> Automated input tools (such as auto-clickers and key-pressers) may be prohibited by the Terms of Service of certain video games, websites, online platforms, or workplace software. You are solely responsible for ensuring your use of the Software complies with the rules of any third-party application or service.</li>
+        <li><strong>No Liability for Bans:</strong> The developer is not responsible or liable for any account suspensions, bans, penalties, or restrictions imposed on you by third parties resulting from your use of the Software.</li>
+      </ul>
+
+      <h2>3. RESTRICTIONS &amp; ANTI-TAMPERING ENFORCEMENT</h2>
+      <p>You agree that you will not:</p>
+      <ul>
+        <li>Reverse engineer, decompile, disassemble, or attempt to derive the source code of the Software (except as expressly permitted by applicable open-source licenses, if any).</li>
+        <li>Distribute, sell, lease, rent, or sublicense the Software or Installer to third parties without prior written permission.</li>
+        <li>Use the Software to conduct denial-of-service attacks, spam, unauthorized data scraping, or any malicious activity.</li>
+      </ul>
+
+      <p><strong>Automated Anti-Tampering &amp; Enforcement Measures:</strong></p>
+      <ul>
+        <li><strong>First Violation (5-Week Lockout):</strong> Any detected <span class="u-bold">attempt to reverse engineer, decompile, disassemble, or tamper with the Software</span> will <u>trigger automated protection measures.</u> The Software <span class="u-bold">will immediately uninstall and delete itself from your system, and both your current Installer and any newly downloaded Installer will be blocked from running</span> <strong>for a period of five (5) weeks.</strong></li>
+        <li><span class="red-text">Repeated Violations</span> <strong>(Permanent Deletion &amp; 5-Month Ban):</strong> If you <span class="red-text" style="text-decoration: underline;">continue or make repeated attempts to reverse engineer, decompile, disassemble, or tamper with the Software, the Software will permanently delete itself and your device/account will be banned from downloading or running a new Installer f</span>or a period of five (5) months.</li>
+        <li><strong>Owner Discretion (Ban Reduction, Extension, or Permanent Ban):</strong> The Software <strong>owner reserves the sole right and discretion to modify the duration of any lockout or ban</strong>—including <u>shortening, lifting early, extending, or making any ban permanent</u>—at any time and without prior notice.</li>
+      </ul>
+
+      <h2>4. DISCLAIMER OF WARRANTIES ("AS-IS")</h2>
+      <p>THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," <span class="red-box">WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE DEVELOPER DISCLAIMS ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</span> THE DEVELOPER DOES NOT GUARANTEE THAT THE SOFTWARE WILL BE UNINTERRUPTED, ERROR-FREE, OR COMPATIBLE WITH ALL SYSTEM CONFIGURATIONS.</p>
+
+      <h2>5. LIMITATION OF LIABILITY</h2>
+      <p><strong>TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN </strong><span class="red-box">NO EVENT SHALL THE DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, OR SYSTEM FUNCTIONALITY ARISING OUT OF OR IN CONNECTION WITH THE INSTALLATION OR USE OF THE SOFTWARE.</span></p>
+
+      <h2>6. UPDATES AND MODIFICATIONS</h2>
+      <p>The developer may release updates, patches, or new versions of the Software from time to time. These <span class="u-bold">Terms</span> apply to all updates unless accompanied by separate terms. The <span class="u-bold">developer reserves the right to modify or discontinue the Software at any time without notice.</span></p>
+
+      <h2>7. TERMINATION</h2>
+      <p><span class="yellow-box">This license is effective until terminated. Your rights under this license will terminate automatically without notice if you fail to comply with any of these Terms. Upon termination, you must cease all use of the Software and uninstall/destroy all copies in your possession.</span></p>
+
+      <h2>8. GOVERNING LAW</h2>
+      <p><span class="red-box">These Terms shall be governed by and construed in accordance with the laws of the State of Florida, United States, without regard to its conflict of law principles.</span></p>
+    </main>
+  </div>
+
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    const LANGUAGES = [
+      { id: "en-US", gtCode: "en", ttsCode: "en", name: "English (US)" },
+      { id: "en-GB", gtCode: "en", ttsCode: "en", name: "English (UK / Europe)" },
+      { id: "af", gtCode: "af", ttsCode: "af", name: "Afrikaans" },
+      { id: "ak", gtCode: "ak", ttsCode: "ak", name: "Akan (Twi)" },
+      { id: "sq", gtCode: "sq", ttsCode: "sq", name: "Albanian" },
+      { id: "am", gtCode: "am", ttsCode: "am", name: "Amharic" },
+      { id: "ar", gtCode: "ar", ttsCode: "ar", name: "Arabic" },
+      { id: "hy", gtCode: "hy", ttsCode: "hy", name: "Armenian" },
+      { id: "as", gtCode: "as", ttsCode: "as", name: "Assamese" },
+      { id: "ay", gtCode: "ay", ttsCode: "ay", name: "Aymara" },
+      { id: "az", gtCode: "az", ttsCode: "az", name: "Azerbaijani" },
+      { id: "bm", gtCode: "bm", ttsCode: "bm", name: "Bambara" },
+      { id: "eu", gtCode: "eu", ttsCode: "eu", name: "Basque" },
+      { id: "be", gtCode: "be", ttsCode: "be", name: "Belarusian" },
+      { id: "bn", gtCode: "bn", ttsCode: "bn", name: "Bengali" },
+      { id: "bho", gtCode: "bho", ttsCode: "bho", name: "Bhojpuri" },
+      { id: "bs", gtCode: "bs", ttsCode: "bs", name: "Bosnian" },
+      { id: "br", gtCode: "br", ttsCode: "br", name: "Breton" },
+      { id: "bg", gtCode: "bg", ttsCode: "bg", name: "Bulgarian" },
+      { id: "my", gtCode: "my", ttsCode: "my", name: "Burmese" },
+      { id: "ca", gtCode: "ca", ttsCode: "ca", name: "Catalan" },
+      { id: "ceb", gtCode: "ceb", ttsCode: "ceb", name: "Cebuano" },
+      { id: "zh-CN", gtCode: "zh-CN", ttsCode: "zh-CN", name: "Chinese (Simplified)" },
+      { id: "zh-TW", gtCode: "zh-TW", ttsCode: "zh-TW", name: "Chinese (Traditional)" },
+      { id: "co", gtCode: "co", ttsCode: "co", name: "Corsican" },
+      { id: "hr", gtCode: "hr", ttsCode: "hr", name: "Croatian" },
+      { id: "cs", gtCode: "cs", ttsCode: "cs", name: "Czech" },
+      { id: "da", gtCode: "da", ttsCode: "da", name: "Danish" },
+      { id: "dv", gtCode: "dv", ttsCode: "dv", name: "Divehi" },
+      { id: "doi", gtCode: "doi", ttsCode: "doi", name: "Dogri" },
+      { id: "nl", gtCode: "nl", ttsCode: "nl", name: "Dutch" },
+      { id: "dz", gtCode: "dz", ttsCode: "dz", name: "Dzongkha" },
+      { id: "eo", gtCode: "eo", ttsCode: "eo", name: "Esperanto" },
+      { id: "et", gtCode: "et", ttsCode: "et", name: "Estonian" },
+      { id: "ee", gtCode: "ee", ttsCode: "ee", name: "Ewe" },
+      { id: "fo", gtCode: "fo", ttsCode: "fo", name: "Faroese" },
+      { id: "fi", gtCode: "fi", ttsCode: "fi", name: "Finnish" },
+      { id: "fr", gtCode: "fr", ttsCode: "fr", name: "French" },
+      { id: "fy", gtCode: "fy", ttsCode: "fy", name: "Frisian" },
+      { id: "gl", gtCode: "gl", ttsCode: "gl", name: "Galician" },
+      { id: "ka", gtCode: "ka", ttsCode: "ka", name: "Georgian" },
+      { id: "de", gtCode: "de", ttsCode: "de", name: "German" },
+      { id: "el", gtCode: "el", ttsCode: "el", name: "Greek" },
+      { id: "gn", gtCode: "gn", ttsCode: "gn", name: "Guarani" },
+      { id: "gu", gtCode: "gu", ttsCode: "gu", name: "Gujarati" },
+      { id: "ht", gtCode: "ht", ttsCode: "ht", name: "Haitian Creole" },
+      { id: "ha", gtCode: "ha", ttsCode: "ha", name: "Hausa" },
+      { id: "haw", gtCode: "haw", ttsCode: "haw", name: "Hawaiian" },
+      { id: "iw", gtCode: "iw", ttsCode: "iw", name: "Hebrew" },
+      { id: "hi", gtCode: "hi", ttsCode: "hi", name: "Hindi" },
+      { id: "hmn", gtCode: "hmn", ttsCode: "hmn", name: "Hmong" },
+      { id: "hu", gtCode: "hu", ttsCode: "hu", name: "Hungarian" },
+      { id: "is", gtCode: "is", ttsCode: "is", name: "Icelandic" },
+      { id: "ig", gtCode: "ig", ttsCode: "ig", name: "Igbo" },
+      { id: "ilo", gtCode: "ilo", ttsCode: "ilo", name: "Ilocano" },
+      { id: "id", gtCode: "id", ttsCode: "id", name: "Indonesian" },
+      { id: "ga", gtCode: "ga", ttsCode: "ga", name: "Irish" },
+      { id: "it", gtCode: "it", ttsCode: "it", name: "Italian" },
+      { id: "ja", gtCode: "ja", ttsCode: "ja", name: "Japanese" },
+      { id: "jv", gtCode: "jv", ttsCode: "jv", name: "Javanese" },
+      { id: "kn", gtCode: "kn", ttsCode: "kn", name: "Kannada" },
+      { id: "kk", gtCode: "kk", ttsCode: "kk", name: "Kazakh" },
+      { id: "km", gtCode: "km", ttsCode: "km", name: "Khmer" },
+      { id: "rw", gtCode: "rw", ttsCode: "rw", name: "Kinyarwanda" },
+      { id: "kri", gtCode: "kri", ttsCode: "kri", name: "Krio" },
+      { id: "ku", gtCode: "ku", ttsCode: "ku", name: "Kurdish (Kurmanji)" },
+      { id: "ky", gtCode: "ky", ttsCode: "ky", name: "Kyrgyz" },
+      { id: "lo", gtCode: "lo", ttsCode: "lo", name: "Lao" },
+      { id: "la", gtCode: "la", ttsCode: "la", name: "Latin" },
+      { id: "lv", gtCode: "lv", ttsCode: "lv", name: "Latvian" },
+      { id: "ln", gtCode: "ln", ttsCode: "ln", name: "Lingala" },
+      { id: "lt", gtCode: "lt", ttsCode: "lt", name: "Lithuanian" },
+      { id: "lg", gtCode: "lg", ttsCode: "lg", name: "Luganda" },
+      { id: "lb", gtCode: "lb", ttsCode: "lb", name: "Luxembourgish" },
+      { id: "mk", gtCode: "mk", ttsCode: "mk", name: "Macedonian" },
+      { id: "mg", gtCode: "mg", ttsCode: "mg", name: "Malagasy" },
+      { id: "ms", gtCode: "ms", ttsCode: "ms", name: "Malay" },
+      { id: "ml", gtCode: "ml", ttsCode: "ml", name: "Malayalam" },
+      { id: "mt", gtCode: "mt", ttsCode: "mt", name: "Maltese" },
+      { id: "mi", gtCode: "mi", ttsCode: "mi", name: "Maori" },
+      { id: "mr", gtCode: "mr", ttsCode: "mr", name: "Marathi" },
+      { id: "mni-Mtei", gtCode: "mni-Mtei", ttsCode: "mni", name: "Meiteilon (Manipuri)" },
+      { id: "mn", gtCode: "mn", ttsCode: "mn", name: "Mongolian" },
+      { id: "ne", gtCode: "ne", ttsCode: "ne", name: "Nepali" },
+      { id: "ns", gtCode: "ns", ttsCode: "nso", name: "Northern Sotho (Sepedi)" },
+      { id: "no", gtCode: "no", ttsCode: "no", name: "Norwegian" },
+      { id: "ny", gtCode: "ny", ttsCode: "ny", name: "Nyanja (Chichewa)" },
+      { id: "or", gtCode: "or", ttsCode: "or", name: "Odia (Oriya)" },
+      { id: "om", gtCode: "om", ttsCode: "om", name: "Oromo" },
+      { id: "ps", gtCode: "ps", ttsCode: "ps", name: "Pashto" },
+      { id: "fa", gtCode: "fa", ttsCode: "fa", name: "Persian" },
+      { id: "pl", gtCode: "pl", ttsCode: "pl", name: "Polish" },
+      { id: "pt", gtCode: "pt", ttsCode: "pt", name: "Portuguese" },
+      { id: "pa", gtCode: "pa", ttsCode: "pa", name: "Punjabi" },
+      { id: "qu", gtCode: "qu", ttsCode: "qu", name: "Quechua" },
+      { id: "ro", gtCode: "ro", ttsCode: "ro", name: "Romanian" },
+      { id: "ru", gtCode: "ru", ttsCode: "ru", name: "Russian" },
+      { id: "sm", gtCode: "sm", ttsCode: "sm", name: "Samoan" },
+      { id: "sa", gtCode: "sa", ttsCode: "sa", name: "Sanskrit" },
+      { id: "gd", gtCode: "gd", ttsCode: "gd", name: "Scottish Gaelic" },
+      { id: "sr", gtCode: "sr", ttsCode: "sr", name: "Serbian" },
+      { id: "sn", gtCode: "sn", ttsCode: "sn", name: "Shona" },
+      { id: "sd", gtCode: "sd", ttsCode: "sd", name: "Sindhi" },
+      { id: "si", gtCode: "si", ttsCode: "si", name: "Sinhala" },
+      { id: "sk", gtCode: "sk", ttsCode: "sk", name: "Slovak" },
+      { id: "sl", gtCode: "sl", ttsCode: "sl", name: "Slovenian" },
+      { id: "so", gtCode: "so", ttsCode: "so", name: "Somali" },
+      { id: "st", gtCode: "st", ttsCode: "st", name: "Southern Sotho" },
+      { id: "es", gtCode: "es", ttsCode: "es", name: "Spanish" },
+      { id: "su", gtCode: "su", ttsCode: "su", name: "Sundanese" },
+      { id: "sw", gtCode: "sw", ttsCode: "sw", name: "Swahili" },
+      { id: "sv", gtCode: "sv", ttsCode: "sv", name: "Swedish" },
+      { id: "tl", gtCode: "tl", ttsCode: "tl", name: "Tagalog (Filipino)" },
+      { id: "tg", gtCode: "tg", ttsCode: "tg", name: "Tajik" },
+      { id: "tt", gtCode: "tt", ttsCode: "tt", name: "Tatar" },
+      { id: "te", gtCode: "te", ttsCode: "te", name: "Telugu" },
+      { id: "th", gtCode: "th", ttsCode: "th", name: "Thai" },
+      { id: "ti", gtCode: "ti", ttsCode: "ti", name: "Tigrinya" },
+      { id: "ts", gtCode: "ts", ttsCode: "ts", name: "Tsonga" },
+      { id: "tr", gtCode: "tr", ttsCode: "tr", name: "Turkish" },
+      { id: "tk", gtCode: "tk", ttsCode: "tk", name: "Turkmen" },
+      { id: "tw", gtCode: "tw", ttsCode: "tw", name: "Twi (Akan)" },
+      { id: "ug", gtCode: "ug", ttsCode: "ug", name: "Uyghur" },
+      { id: "uk", gtCode: "uk", ttsCode: "uk", name: "Ukrainian" },
+      { id: "ur", gtCode: "ur", ttsCode: "ur", name: "Urdu" },
+      { id: "uz", gtCode: "uz", ttsCode: "uz", name: "Uzbek" },
+      { id: "vi", gtCode: "vi", ttsCode: "vi", name: "Vietnamese" },
+      { id: "cy", gtCode: "cy", ttsCode: "cy", name: "Welsh" },
+      { id: "xh", gtCode: "xh", ttsCode: "xh", name: "Xhosa" },
+      { id: "yi", gtCode: "yi", ttsCode: "yi", name: "Yiddish" },
+      { id: "yo", gtCode: "yo", ttsCode: "yo", name: "Yoruba" },
+      { id: "zu", gtCode: "zu", ttsCode: "zu", name: "Zulu" }
+    ];
+
+    const dropdown = document.getElementById('translateDropdown');
+    const trigger = document.getElementById('translateTrigger');
+    const menu = document.getElementById('translateMenu');
+    const searchInput = document.getElementById('langSearchInput');
+    const langList = document.getElementById('langList');
+    const selectedLangLabel = document.getElementById('selectedLangLabel');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const readableContent = document.getElementById('readableContent');
+
+    const savedEnglishId = sessionStorage.getItem('preferredEnglishId');
+    let currentLang = LANGUAGES.find(l => l.id === savedEnglishId) || LANGUAGES[0];
+    if (savedEnglishId) {
+      sessionStorage.removeItem('preferredEnglishId');
+      selectedLangLabel.textContent = `🌐 Translate: ${currentLang.name}`;
+    }
+
+    let isSpeaking = false;
+    let currentAudio = null;
+
+    function renderLanguages(filter = '') {
+      const term = filter.trim().toLowerCase();
+      const filtered = LANGUAGES.filter(l => l.name.toLowerCase().includes(term));
+      langList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'lang-empty';
+        empty.textContent = 'No languages found';
+        langList.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(lang => {
+        const li = document.createElement('li');
+        li.className = 'lang-item' + (lang.id === currentLang.id ? ' active' : '');
+        li.textContent = lang.name;
+        if (lang.id === currentLang.id) {
+          const check = document.createElement('span');
+          check.textContent = '✓';
+          li.appendChild(check);
+        }
+        li.addEventListener('click', () => selectLanguage(lang));
+        langList.appendChild(li);
+      });
+    }
+
+    function clearGoogTransCookies() {
+      const hostname = location.hostname;
+      const parts = hostname.split('.');
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      if (hostname) {
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${hostname};`;
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${hostname};`;
+      }
+      if (parts.length >= 2) {
+        const rootDomain = parts.slice(-2).join('.');
+        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${rootDomain};`;
+      }
+    }
+
+    function resetToOriginalEnglish(selectedEnglishLang) {
+      clearGoogTransCookies();
+
+      const bannerFrame = document.querySelector('iframe.goog-te-banner-frame');
+      if (bannerFrame && bannerFrame.contentDocument) {
+        const restoreBtn = bannerFrame.contentDocument.querySelector('.goog-te-button button, #\\:1\\.restore');
+        if (restoreBtn) {
+          restoreBtn.click();
+          return;
+        }
+      }
+
+      const isTranslated = document.documentElement.classList.contains('translated-ltr') ||
+                           document.documentElement.classList.contains('translated-rtl') ||
+                           (document.documentElement.lang && document.documentElement.lang !== 'en');
+
+      if (isTranslated) {
+        sessionStorage.setItem('preferredEnglishId', selectedEnglishLang.id);
+        location.reload();
+      }
+    }
+
+    function showTranslateNote(html) {
+      let note = document.getElementById('translateNote');
+      if (!note) {
+        note = document.createElement('div');
+        note.id = 'translateNote';
+        note.className = 'translate-note show notranslate';
+        const topBar = document.querySelector('.top-bar');
+        topBar.insertAdjacentElement('afterend', note);
+      }
+      note.innerHTML = html;
+      note.classList.add('show');
+    }
+
+    function hideTranslateNote() {
+      const note = document.getElementById('translateNote');
+      if (note) note.classList.remove('show');
+    }
+
+    function triggerGoogleTranslate(gtCode) {
+      const cookieVal = `/en/${gtCode}`;
+      document.cookie = `googtrans=${cookieVal}; path=/`;
+      if (location.hostname) {
+        document.cookie = `googtrans=${cookieVal}; path=/; domain=.${location.hostname}`;
+      }
+
+      const gtCombo = document.querySelector('.goog-te-combo');
+      if (gtCombo) {
+        gtCombo.value = gtCode;
+        gtCombo.dispatchEvent(new Event('change'));
+        return true;
+      }
+      return false;
+    }
+
+    function selectLanguage(lang) {
+      stopGoogleTTS();
+      currentLang = lang;
+      selectedLangLabel.textContent = `🌐 Translate: ${lang.name}`;
+      closeMenu();
+
+      if (lang.gtCode === 'en') {
+        hideTranslateNote();
+        resetToOriginalEnglish(lang);
+        return;
+      }
+
+      const isLocalFile = location.protocol === 'file:';
+      const triggered = triggerGoogleTranslate(lang.gtCode);
+
+      if (!triggered && isLocalFile) {
+        showTranslateNote(
+          '⚠️ <strong>Local File Tip:</strong> Google Translate requires a live web server (<code>http://</code> or <code>https://</code>) to load its script. While viewing this file locally from your computer, right-click anywhere on the page and choose <strong>"Translate to…"</strong> in your browser.'
+        );
+      } else {
+        hideTranslateNote();
+      }
+    }
+
+    function getActualDisplayedTTSCode() {
+      const htmlLang = (document.documentElement.getAttribute('lang') || '').trim();
+      const isTranslated = document.documentElement.classList.contains('translated-ltr') ||
+                           document.documentElement.classList.contains('translated-rtl');
+
+      if (isTranslated && htmlLang && htmlLang !== 'en') {
+        return htmlLang;
+      }
+      return currentLang.ttsCode;
+    }
+
+    function stopGoogleTTS() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      isSpeaking = false;
+      voiceBtn.textContent = '🔊 Listen';
+      voiceBtn.classList.remove('speaking');
+    }
+
+    function toggleGoogleTTS() {
+      if (isSpeaking) {
+        stopGoogleTTS();
+        return;
+      }
+
+      const fullText = readableContent.innerText.trim();
+      if (!fullText) return;
+
+      const activeTtsCode = getActualDisplayedTTSCode();
+
+      const words = fullText.split(/\s+/);
+      const chunks = [];
+      let currentChunk = '';
+
+      words.forEach(word => {
+        if ((currentChunk + ' ' + word).length < 180) {
+          currentChunk += (currentChunk ? ' ' : '') + word;
+        } else {
+          chunks.push(currentChunk);
+          currentChunk = word;
+        }
+      });
+      if (currentChunk) chunks.push(currentChunk);
+
+      isSpeaking = true;
+      voiceBtn.textContent = '⏹️ Stop';
+      voiceBtn.classList.add('speaking');
+
+      playTTSChunk(chunks, 0, activeTtsCode);
+    }
+
+    function playTTSChunk(chunks, index, ttsCode) {
+      if (!isSpeaking || index >= chunks.length) {
+        stopGoogleTTS();
+        return;
+      }
+
+      const encodedText = encodeURIComponent(chunks[index]);
+      const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(ttsCode)}&q=${encodedText}`;
+
+      currentAudio = new Audio(ttsUrl);
+      currentAudio.onended = () => {
+        playTTSChunk(chunks, index + 1, ttsCode);
+      };
+      currentAudio.onerror = () => {
+        stopGoogleTTS();
+        alert('Unable to load Google speech audio for this language.');
+      };
+
+      currentAudio.play().catch(() => {
+        stopGoogleTTS();
+      });
+    }
+
+    window.addEventListener('beforeunload', stopGoogleTTS);
+
+    function openMenu() {
+      menu.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      searchInput.value = '';
+      renderLanguages();
+      setTimeout(() => searchInput.focus(), 10);
+    }
+
+    function closeMenu() {
+      menu.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (menu.classList.contains('open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      renderLanguages(e.target.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMenu();
+      }
+    });
+
+    renderLanguages();
+  </script>
+
+  <!-- Dark/Light Mode Script -->
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      btn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    setTheme(prefersDark ? 'dark' : 'light');
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    }
+  </script>
+
+</body>
+</html>
